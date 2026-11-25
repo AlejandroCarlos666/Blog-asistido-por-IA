@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Blog Editorial Local</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-view="public">Crónica Local</button>
+    <nav>
+      <button data-view="public">Artículos</button>
+      <button data-view="editor">Editor</button>
+      <button data-view="moderation">Moderación</button>
+      <button id="loginButton">Iniciar sesión</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="publicView">
+      <div class="hero">
+        <p class="eyebrow">Información con criterio</p>
+        <h1>Ideas claras, contexto y respeto.</h1>
+      </div>
+      <div id="articleGrid" class="grid"></div>
+      <article id="articleDetail" class="detail hidden"></article>
+    </section>
+
+    <section id="editorView" class="view hidden">
+      <div class="panel">
+        <h2>Crear borrador</h2>
+        <label>Tema<input id="theme" placeholder="Ej. El impacto de la IA en la educación"></label>
+        <label>Ideas iniciales<textarea id="initialLines" rows="6" placeholder="- Aplicaciones posibles&#10;- Riesgos&#10;- Actores implicados"></textarea></label>
+        <label>Título opcional<input id="draftTitle"></label>
+        <button id="generateButton" class="primary">Generar con Ollama</button>
+        <p id="generateStatus" class="status"></p>
+      </div>
+      <div class="panel">
+        <h2>Revisión editorial</h2>
+        <input id="editTitle" placeholder="Título">
+        <textarea id="editSummary" rows="3" placeholder="Resumen"></textarea>
+        <textarea id="editContent" rows="18" placeholder="Contenido en Markdown"></textarea>
+        <input id="editTags" placeholder="Etiquetas separadas por comas">
+        <div class="row">
+          <button id="saveDraft">Guardar borrador</button>
+          <button id="publishArticle" class="primary">Publicar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="moderationView" class="view hidden">
+      <h2>Cola de moderación</h2>
+      <div id="commentList" class="comment-list"></div>
+    </section>
+  </main>
+
+  <dialog id="loginDialog">
+    <form id="loginForm" method="dialog">
+      <h2>Acceso editorial</h2>
+      <label>Usuario<input name="username" value="admin" required></label>
+      <label>Contraseña<input name="password" type="password" value="admin123" required></label>
+      <div class="row"><button value="cancel">Cancelar</button><button class="primary" value="login">Entrar</button></div>
+      <p id="loginStatus" class="status"></p>
+    </form>
+  </dialog>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
