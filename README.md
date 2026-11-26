@@ -1,6 +1,9 @@
 # Blog Editorial Local
-
 Sistema local para crear artículos informativos con asistencia de Ollama, revisarlos manualmente y moderar comentarios mediante una política editorial. El diseño prioriza neutralidad, revisión humana y trazabilidad.
+
+![Blog](/images/blog.png)
+
+
 
 ## Objetivo
 
